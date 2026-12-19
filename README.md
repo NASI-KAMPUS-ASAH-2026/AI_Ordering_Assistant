@@ -586,31 +586,31 @@ Untuk deployment production, pertimbangkan penggunaan HTTPS, shared rate-limit s
 
 ---
 
-## 15. Development Responsibility
+1. Problem Statement (Permasalahan yang Diselesaikan)
 
-### AI Engineer
+Dalam operasional Nasi Kampus Samarinda, pelanggan membutuhkan informasi yang jelas mengenai prosedur pemesanan makanan melalui website. Namun, pelanggan yang belum memahami alur pemesanan berpotensi mengalami kebingungan ketika memilih produk, menggunakan keranjang belanja, melakukan checkout, hingga melanjutkan konfirmasi pesanan melalui WhatsApp.
 
-Bertanggung jawab atas:
+Selain itu, pertanyaan mengenai prosedur pemesanan dapat berulang kali disampaikan kepada Admin. Kondisi ini berpotensi menambah beban komunikasi Admin, terutama ketika harus menjawab pertanyaan pelanggan yang sebenarnya memiliki jawaban dan prosedur yang sama.
 
-- Gemini API integration.
-- Intent classification.
-- Knowledge Base.
-- Chatbot handler.
-- AI service API.
-- AI testing.
-- Dokumentasi AI service.
+Permasalahan lainnya adalah kebutuhan untuk memastikan bahwa informasi yang diberikan kepada pelanggan tetap sesuai dengan prosedur resmi Nasi Kampus Samarinda. Penggunaan chatbot yang menghasilkan jawaban secara bebas berisiko memberikan informasi yang tidak sesuai dengan aturan atau alur operasional usaha.
 
-### Fullstack Developer
+Untuk mengatasi permasalahan tersebut, dikembangkan AI Ordering Assistant, yaitu layanan chatbot berbasis Artificial Intelligence dengan pendekatan Hybrid AI. Sistem memanfaatkan Gemini API untuk mengklasifikasikan maksud pertanyaan pelanggan (intent classification), kemudian menggunakan Knowledge Base sebagai sumber jawaban resmi yang telah ditentukan.
 
-Bertanggung jawab atas:
+Dengan pendekatan tersebut, chatbot dapat membantu pelanggan memperoleh panduan pemesanan secara lebih cepat, memberikan jawaban yang konsisten berdasarkan informasi usaha, serta menolak pertanyaan yang berada di luar konteks layanan Nasi Kampus Samarinda.
 
-- Integrasi backend utama dengan AI service.
-- Integrasi frontend chatbot.
-- API communication.
-- UI/UX chatbot.
-- Error handling pada aplikasi utama.
-- End-to-end testing.
-- Deployment dan konfigurasi environment.
+Target Pengguna: Pelanggan Nasi Kampus Samarinda dan Admin sebagai pihak yang terbantu dalam mengurangi pertanyaan berulang.
+
+Tujuan Penyelesaian Masalah:
+
+Membantu pelanggan memahami prosedur pemesanan makanan melalui website.
+
+Memberikan panduan pemesanan secara cepat dan konsisten.
+
+Mengurangi pertanyaan berulang yang harus dijawab secara manual oleh Admin.
+
+Memastikan jawaban chatbot sesuai dengan Knowledge Base dan prosedur resmi usaha.
+
+Membatasi respons chatbot agar tetap relevan dengan konteks layanan Nasi Kampus Samarinda.
 
 ---
 
