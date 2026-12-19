@@ -8,6 +8,32 @@ AI tidak menghasilkan instruksi bisnis secara bebas. Jawaban pelanggan dikontrol
 
 ---
 
+## Data Sources & References
+
+AI Ordering Assistant menggunakan Gemini API untuk melakukan klasifikasi intent dan Knowledge Base internal sebagai sumber informasi resmi mengenai prosedur pemesanan Nasi Kampus Samarinda.
+
+### A. Data Sources
+
+| Source | Description | Usage |
+|---|---|---|
+| Internal Business Knowledge Base | Informasi dan prosedur resmi pemesanan Nasi Kampus Samarinda. | Sumber jawaban chatbot untuk pertanyaan pelanggan. |
+| Business Ordering Information | Informasi mengenai pemilihan produk, keranjang belanja, checkout, dan konfirmasi pesanan melalui WhatsApp. | Referensi penyusunan jawaban dan panduan pemesanan. |
+| Custom Intent Test Cases | Kumpulan pertanyaan pengujian yang disusun untuk mengevaluasi klasifikasi intent. | Menguji kategori `ORDERING_GUIDANCE` dan `OUT_OF_SCOPE`. |
+| Google Gemini API | API model AI proprietary dari Google. | Mengklasifikasikan maksud pertanyaan pelanggan. |
+
+### B. Data Privacy and Usage
+
+- Knowledge Base menggunakan informasi operasional dan prosedur pemesanan Nasi Kampus Samarinda.
+- Pertanyaan pelanggan diproses melalui backend AI sebelum dikirimkan ke Gemini API.
+- API Key disimpan pada environment variable dan tidak ditempatkan pada frontend.
+- Data pengujian intent menggunakan pertanyaan yang disusun untuk kebutuhan evaluasi.
+- Informasi pribadi pelanggan tidak digunakan sebagai dataset pelatihan model dalam implementasi yang didokumentasikan saat ini.
+- Jawaban chatbot dikontrol melalui Knowledge Base untuk menjaga konsistensi informasi bisnis.
+
+**Note:** AI Ordering Assistant tidak menggunakan dataset publik eksternal atau dataset pelatihan Machine Learning khusus. Sistem menggunakan Gemini API untuk klasifikasi intent dan Knowledge Base internal sebagai sumber jawaban.
+
+---
+
 ## 1. Features
 
 - AI-powered Intent Classification.
@@ -25,15 +51,15 @@ AI tidak menghasilkan instruksi bisnis secara bebas. Jawaban pelanggan dikontrol
 
 ## 2. Technology Stack
 
-| Technology | Description |
-|---|---|
-| Node.js | JavaScript Runtime |
-| Express.js | REST API Framework |
-| Google Gemini API | AI Intent Classification |
-| Gemini 3.1 Flash-Lite | AI Model |
-| @google/genai | Google GenAI SDK |
-| dotenv | Environment Configuration |
-| express-rate-limit | API Rate Limiting |
+| Technology / Library | Usage | Official Reference |
+|---|---|---|
+| Node.js | JavaScript runtime. | https://nodejs.org/ |
+| Express.js | Framework REST API. | https://expressjs.com/ |
+| Google Gemini API | Layanan AI untuk klasifikasi intent. | https://ai.google.dev/gemini-api/docs |
+| Gemini 3.1 Flash-Lite | Model AI yang digunakan untuk klasifikasi intent. | https://ai.google.dev/gemini-api/docs |
+| @google/genai | SDK untuk komunikasi dengan Gemini API. | https://www.npmjs.com/package/@google/genai |
+| dotenv | Pengelolaan environment variables. | https://www.npmjs.com/package/dotenv |
+| express-rate-limit | Middleware pembatasan jumlah request API. | https://www.npmjs.com/package/express-rate-limit |
 
 ---
 
