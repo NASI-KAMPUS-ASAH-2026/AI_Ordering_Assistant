@@ -586,7 +586,7 @@ Untuk deployment production, pertimbangkan penggunaan HTTPS, shared rate-limit s
 
 ---
 
-1. Problem Statement (Permasalahan yang Diselesaikan)
+## 15. Permasalahan yang Diselesaikan
 
 Dalam operasional Nasi Kampus Samarinda, pelanggan membutuhkan informasi yang jelas mengenai prosedur pemesanan makanan melalui website. Namun, pelanggan yang belum memahami alur pemesanan berpotensi mengalami kebingungan ketika memilih produk, menggunakan keranjang belanja, melakukan checkout, hingga melanjutkan konfirmasi pesanan melalui WhatsApp.
 
