@@ -417,8 +417,33 @@ Jalankan:
 ```bash
 node test-cases.js
 ```
+### D. Detailed Testing Results
 
-Evaluasi menggunakan 12 test case:
+Pengujian dilakukan untuk memastikan seluruh komponen AI Ordering Assistant berjalan sesuai kebutuhan, mulai dari klasifikasi intent, pengambilan jawaban Knowledge Base, validasi input, hingga keamanan endpoint API.
+
+| **Alur / aspek diuji** | **Skenario dan hasil diharapkan** | **Hasil aktual / bukti** | **Kendala / tindak lanjut** |
+|---|---|---|---|
+| Gemini API Connection | Menguji koneksi antara AI service dengan Gemini API. Sistem diharapkan dapat mengirimkan permintaan dan menerima respons model. | **Lulus.** Gemini 3.1 Flash-Lite berhasil digunakan untuk melakukan klasifikasi intent. | Model sebelumnya mengalami keterbatasan kuota API (HTTP 429). Model dialihkan ke Gemini 3.1 Flash-Lite dan pengujian berhasil dilanjutkan. |
+| Intent Classification — ORDERING_GUIDANCE | Mengirimkan pertanyaan terkait prosedur pemesanan makanan. Sistem diharapkan mengidentifikasi intent `ORDERING_GUIDANCE`. | **Lulus.** Seluruh 6 test case kategori ORDERING_GUIDANCE berhasil diklasifikasikan sesuai expected intent. | Tidak ditemukan kendala pada 6 test case yang diuji. |
+| Intent Classification — OUT_OF_SCOPE | Mengirimkan pertanyaan di luar konteks pemesanan. Sistem diharapkan mengidentifikasi intent `OUT_OF_SCOPE`. | **Lulus.** Seluruh 6 test case kategori OUT_OF_SCOPE berhasil diklasifikasikan sesuai expected intent. | Tidak ditemukan kesalahan klasifikasi pada 6 test case yang diuji. |
+| Intent Classification Evaluation | Menjalankan evaluasi terhadap 12 test case untuk mengukur ketepatan klasifikasi intent. | **Lulus.** Diperoleh 12 jawaban benar, 0 salah, dan 0 gagal dengan akurasi pengujian sebesar 100%. | Evaluasi masih terbatas pada 12 test case. Perlu penambahan variasi pertanyaan untuk menguji performa pada input yang lebih beragam. |
+| Knowledge Base Response | Memastikan sistem memberikan jawaban resmi sesuai intent yang telah diklasifikasikan. | **Lulus.** Jawaban untuk `ORDERING_GUIDANCE` dan `OUT_OF_SCOPE` berhasil diambil dari Knowledge Base. | Tidak ditemukan kendala pada pengujian respons Knowledge Base. |
+| Fallback Response | Menguji respons ketika intent tidak dikenali atau tidak tersedia dalam Knowledge Base. | **Lulus.** Sistem berhasil memberikan jawaban fallback melalui Knowledge Base ketika intent tidak ditemukan. | Tidak ditemukan kendala pada skenario fallback yang diuji. |
+| Empty Input Validation | Mengirimkan pertanyaan kosong. Sistem diharapkan menolak input dan memberikan pesan kesalahan. | **Lulus.** Input kosong berhasil ditolak dengan pesan `Pertanyaan tidak boleh kosong.` dan HTTP 400. | Tidak ditemukan kendala pada validasi input kosong. |
+| Whitespace Input Validation | Mengirimkan pertanyaan yang hanya berisi spasi. Sistem diharapkan mengenali input sebagai pertanyaan kosong dan menolaknya. | **Lulus.** Input yang hanya berisi whitespace berhasil ditolak pada pengujian offline. | Tidak ditemukan kendala pada validasi whitespace. |
+| Invalid JSON Handling | Mengirimkan request dengan format JSON yang tidak valid. Sistem diharapkan mengembalikan HTTP 400. | **Lulus.** Server berhasil mengembalikan HTTP 400 dengan pesan `Format JSON tidak valid.` | Tidak ditemukan kendala pada penanganan JSON tidak valid. |
+| Maximum Character Validation | Mengirimkan pertanyaan yang melebihi batas maksimal 1.000 karakter. Sistem diharapkan menolak input. | **Belum ada bukti pengujian spesifik.** | Perlu dilakukan pengujian terhadap input yang melebihi 1.000 karakter untuk memastikan validasi berjalan sesuai ketentuan. |
+| Payload Size Validation | Mengirimkan request dengan ukuran payload melebihi batas 10 KB. Sistem diharapkan mengembalikan HTTP 413. | **Lulus.** Penanganan payload terlalu besar telah diuji dan menghasilkan HTTP 413. | Tidak ditemukan kendala pada skenario pengujian payload yang dilakukan. |
+| Rate Limiting | Mengirimkan request berulang kali dalam rentang 60 detik. Sistem diharapkan membatasi maksimal 20 request. | **Lulus.** Pengujian burst menghasilkan HTTP 200 pada request 1–20 dan HTTP 429 pada request ke-21. | Pengujian awal melalui endpoint chatbot dipengaruhi durasi pemanggilan Gemini. Pengujian isolasi dilakukan menggunakan endpoint sementara untuk memastikan rate limiter bekerja. Endpoint pengujian sementara perlu dihapus setelah pengujian. |
+| Health Check | Mengakses endpoint `GET /health` untuk memeriksa status layanan. | **Lulus.** Endpoint mengembalikan HTTP 200 dengan informasi service `AI Ordering Assistant` dan status `running`. | Tidak ditemukan kendala pada health check. |
+| Chat API Request | Mengirimkan pertanyaan pelanggan melalui `POST /api/chat`. Sistem diharapkan mengembalikan respons JSON berisi status, intent, dan jawaban. | **Lulus.** Request berhasil diproses dengan HTTP 200 dan menghasilkan intent serta jawaban dari Knowledge Base. | Tidak ditemukan kendala pada request normal yang diuji. |
+| AI Service Error Handling | Menguji penanganan ketika layanan AI mengalami gangguan. Sistem diharapkan memberikan respons kegagalan yang sesuai. | **Implementasi tersedia.** Chatbot memiliki mekanisme penanganan error dan respons kegagalan layanan. | Perlu pengujian tambahan untuk memastikan seluruh jenis kegagalan Gemini API ditangani dengan benar. |
+
+### E. Testing Summary
+
+Berdasarkan pengujian yang telah dilakukan, AI Ordering Assistant berhasil menjalankan fungsi utama klasifikasi intent, pengambilan jawaban dari Knowledge Base, validasi input, serta penanganan request API.
+
+Hasil evaluasi klasifikasi intent menunjukkan:
 
 | Category | Test Cases |
 |---|---:|
@@ -426,15 +451,13 @@ Evaluasi menggunakan 12 test case:
 | OUT_OF_SCOPE | 6 |
 | Total | 12 |
 
-**Evaluation Result:**
-
-| Metric | Result |
+| **Evaluation Metric** | **Result** |
 |---|---:|
-| Total Test | 12 |
+| Total Test Cases | 12 |
 | Correct | 12 |
 | Incorrect | 0 |
 | Failed | 0 |
-| Accuracy | 100.00% |
+| Accuracy | **100.00%** |
 
 Model: Gemini 3.1 Flash-Lite.
 
